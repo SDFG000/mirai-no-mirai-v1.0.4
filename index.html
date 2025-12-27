@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mirai no Mirai – صفحة عشاق الفيلم</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1b2838 0, #050509 55%, #020204 100%);
+      color: #f5f5f5;
+      direction: rtl;
+      text-align: right;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(5, 0, 10, 0.95)),
+        url("https://images.unsplash.com/photo-1528164344705-47542687000d?w=1600");
+      background-size: cover;
+      background-position: center;
+      filter: blur(4px);
+      z-index: -2;
+      transform: scale(1.05);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(100, 150, 255, 0.09), transparent 60%);
+      mix-blend-mode: screen;
+      z-index: -1;
+    }
+
+    .page {
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .custom-banner-section {
+      margin: 0 0 40px 0;
+      padding: 0;
+      width: 100%;
+    }
+
+    .custom-banner-upload {
+      display: none;
+    }
+
+    .custom-banner-upload.has-image {
+      display: none;
+    }
+
+    .custom-banner-display {
+      display: none;
+      position: relative;
+      width: 100%;
+      min-height: 400px;
+      max-height: 600px;
+    }
+
+    .custom-banner-display.active {
+      display: block;
+    }
+
+    .custom-banner-image {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      max-height: 600px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .custom-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(2, 2, 4, 1) 0%,
+        rgba(2, 2, 4, 0.8) 15%,
+        rgba(5, 5, 10, 0.5) 50%,
+        rgba(0, 0, 0, 0.3) 80%,
+        transparent 100%
+      );
+      z-index: 2;
+    }
+
+    .custom-banner-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      padding: 40px 32px 32px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .custom-banner-logo {
+      margin-bottom: 16px;
+    }
+
+    .custom-banner-logo h1 {
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 
+        0 4px 20px rgba(0, 0, 0, 0.9),
+        0 2px 8px rgba(0, 0, 0, 0.8);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .custom-banner-tagline {
+      font-size: 15px;
+      font-weight: 400;
+      opacity: 0.95;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+      max-width: 700px;
+      line-height: 1.6;
+    }
+
+    .custom-banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .custom-banner-chip {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .custom-banner-chip.highlight {
+      background: rgba(100, 149, 237, 0.4);
+      border-color: rgba(100, 149, 237, 0.8);
+      color: #b3d4ff;
+    }
+
+    .custom-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .custom-banner-btn-action {
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .custom-banner-btn-action.play {
+      background: rgba(255, 255, 255, 0.95);
+      color: #000;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .custom-banner-btn-action.play:hover {
+      background: rgba(255, 255, 255, 1);
+      transform: scale(1.05);
+    }
+
+    .custom-banner-btn-action.info {
+      background: rgba(109, 109, 110, 0.7);
+      color: #fff;
+      backdrop-filter: blur(10px);
+    }
+
+    .custom-banner-btn-action.info:hover {
+      background: rgba(109, 109, 110, 0.9);
+    }
+
+    .custom-banner-controls {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .custom-banner-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      background: rgba(0, 0, 0, 0.9);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .custom-banner-btn:hover {
+      background: rgba(0, 0, 0, 1);
+      transform: scale(1.05);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .custom-banner-btn.remove {
+      background: rgba(220, 38, 38, 0.9);
+      border-color: rgba(220, 38, 38, 0.5);
+    }
+
+    .custom-banner-btn.remove:hover {
+      background: rgba(220, 38, 38, 1);
+      border-color: rgba(220, 38, 38, 0.8);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(10, 10, 20, 0.95), rgba(20, 30, 50, 0.95));
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid #6495ed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #6495ed;
+      box-shadow: 0 0 18px rgba(100, 149, 237, 0.4);
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 15px;
+    }
+
+    .logo-text-sub {
+      font-size: 11px;
+      opacity: 0.75;
+    }
+
+    .header-tag {
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.8;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 26px;
+      align-items: stretch;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      left: -16px;
+      right: -16px;
+      height: 450px;
+      background-image: 
+        linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(5,5,10,0.7) 50%, rgba(2,2,4,0.95) 100%),
+        linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 40%, rgba(0,0,0,0.8) 100%),
+        url("https://images.unsplash.com/photo-1528164344705-47542687000d?w=1600");
+      background-size: cover;
+      background-position: center 20%;
+      filter: blur(8px) brightness(0.6);
+      z-index: -1;
+      border-radius: 30px;
+      opacity: 0.4;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 26px 24px 22px;
+      border-radius: 26px;
+      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.1), transparent 55%),
+                  linear-gradient(145deg, rgba(8, 8, 20, 0.85), rgba(0, 12, 26, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(25px);
+      box-shadow:
+        0 22px 55px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -80px;
+      background:
+        radial-gradient(circle at 0 0, rgba(100, 149, 237, 0.12), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(255, 182, 193, 0.16), transparent 60%);
+      opacity: 0.8;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .hero-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .chip {
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      opacity: 0.86;
+    }
+
+    .chip.blue {
+      border-color: rgba(100, 149, 237, 0.75);
+      color: #b3d4ff;
+      box-shadow: 0 0 18px rgba(100, 149, 237, 0.45);
+    }
+
+    .hero-title {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 10px;
+    }
+
+    .hero-title h1 {
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-title span.en {
+      display: block;
+      font-weight: 800;
+    }
+
+    .hero-title span.ar {
+      display: block;
+      font-size: 15px;
+      font-weight: 400;
+      opacity: 0.82;
+      margin-top: 4px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      opacity: 0.86;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-meta-item {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-logline {
+      position: relative;
+      z-index: 1;
+      font-size: 13px;
+      line-height: 1.7;
+      opacity: 0.96;
+      margin-bottom: 12px;
+    }
+
+    .hero-quote {
+      position: relative;
+      z-index: 1;
+      font-size: 12px;
+      line-height: 1.7;
+      padding: 10px 12px;
+      border-radius: 18px;
+      border: 1px dashed rgba(255, 255, 255, 0.26);
+      background: rgba(0, 0, 0, 0.55);
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+
+    .hero-quote strong {
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6495ed, #4169e1);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.8),
+        0 0 22px rgba(100, 149, 237, 0.6);
+      border-color: rgba(255, 255, 255, 0.18);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.9),
+        0 0 26px rgba(100, 149, 237, 0.8);
+    }
+
+    .btn-ghost {
+      background: rgba(0, 0, 0, 0.55);
+      border-color: rgba(255, 255, 255, 0.24);
+      opacity: 0.9;
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+      background: rgba(0, 0, 0, 0.75);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+    }
+
+    .poster-card {
+      position: relative;
+      padding: 10px;
+      border-radius: 24px;
+      background: linear-gradient(150deg, rgba(0, 0, 0, 0.7), rgba(16, 20, 30, 0.85));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px);
+      box-shadow:
+        0 20px 52px rgba(0, 0, 0, 0.9),
+        0 0 38px rgba(100, 149, 237, 0.3);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .poster-card::before {
+      content: "";
+      position: absolute;
+      inset: -60px;
+      background:
+        radial-gradient(circle at top, rgba(100, 149, 237, 0.4), transparent 65%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.1), transparent 45%);
+      mix-blend-mode: screen;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .poster-inner {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .poster-image-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      transform-origin: center;
+      transition: transform 0.45s ease, box-shadow 0.45s ease;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.9),
+        0 0 18px rgba(100, 149, 237, 0.4);
+      animation: floatY 5.8s ease-in-out infinite;
+    }
+
+    .poster-image-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.58), transparent 45%);
+      mix-blend-mode: multiply;
+    }
+
+    .poster-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      transform-origin: center;
+      transition: transform 0.45s ease;
+    }
+
+    .poster-card:hover .poster-image-wrap {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.95),
+        0 0 24px rgba(100, 149, 237, 0.65);
+    }
+
+    .poster-card:hover .poster-image {
+      transform: scale(1.04);
+    }
+
+    .poster-label {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      background: rgba(0, 0, 0, 0.8);
+      color: #b3d4ff;
+      border: 1px solid rgba(100, 149, 237, 0.9);
+      z-index: 2;
+    }
+
+    .poster-meta {
+      position: relative;
+      margin-top: 12px;
+      font-size: 11px;
+      opacity: 0.86;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .poster-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #6495ed;
+      box-shadow: 0 0 10px rgba(100, 149, 237, 0.9);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.3fr);
+      gap: 22px;
+      margin-bottom: 26px;
+    }
+
+    .section-card {
+      position: relative;
+      padding: 18px 18px 16px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(6, 6, 16, 0.96), rgba(0, 10, 24, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+
+    .section-card::before {
+      content: "";
+      position: absolute;
+      inset: -80px;
+      background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.06), transparent 60%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-subtitle {
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    .section-body {
+      font-size: 13px;
+      line-height: 1.7;
+      opacity: 0.96;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-body p + p {
+      margin-top: 8px;
+    }
+
+    .section-list {
+      list-style: none;
+      margin-top: 6px;
+      padding: 0;
+    }
+
+    .section-list li {
+      font-size: 12px;
+      padding: 5px 0;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      opacity: 0.96;
+    }
+
+    .section-list li::before {
+      content: "●";
+      font-size: 9px;
+      margin-top: 4px;
+      color: #6495ed;
+      text-shadow: 0 0 8px rgba(100, 149, 237, 0.8);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(0, 0, 0, 0.55);
+      opacity: 0.9;
+    }
+
+    .moods {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .mood-item {
+      position: relative;
+      padding: 10px 9px;
+      border-radius: 16px;
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.1), transparent 55%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+      line-height: 1.5;
+      min-height: 70px;
+      overflow: hidden;
+    }
+
+    .mood-label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      opacity: 0.68;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .mood-item:nth-child(1) {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.8));
+    }
+
+    .mood-item:nth-child(2) {
+      background: linear-gradient(145deg, rgba(100, 149, 237, 0.3), rgba(0, 0, 0, 0.92));
+    }
+
+    .mood-item:nth-child(3) {
+      background: linear-gradient(145deg, rgba(255, 182, 193, 0.35), rgba(0, 0, 0, 0.9));
+    }
+
+    footer {
+      margin-top: 18px;
+      padding: 12px 18px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(0, 20, 30, 0.98));
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      opacity: 0.86;
+    }
+
+    .footer-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .footer-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.7);
+      font-size: 10px;
+    }
+
+    @keyframes floatY {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @media (max-width: 840px) {
+      .custom-banner-image {
+        min-height: 350px;
+        max-height: 450px;
+      }
+
+      .custom-banner-content {
+        padding: 30px 20px 24px;
+      }
+
+      .custom-banner-logo h1 {
+        font-size: 36px;
+      }
+
+      .custom-banner-tagline {
+        font-size: 13px;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero::before {
+        height: 350px;
+        top: -30px;
+      }
+
+      .poster-card {
+        order: -1;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .custom-banner-image {
+        min-height: 300px;
+        max-height: 400px;
+      }
+
+      .custom-banner-content {
+        padding: 20px 16px 20px;
+      }
+
+      .custom-banner-logo h1 {
+        font-size: 28px;
+      }
+
+      .custom-banner-tagline {
+        font-size: 12px;
+      }
+
+      .custom-banner-btn-action {
+        padding: 10px 20px;
+        font-size: 13px;
+      }
+
+      .custom-banner-controls {
+        top: 10px;
+        right: 10px;
+      }
+
+      .custom-banner-btn {
+        padding: 6px 10px;
+        font-size: 10px;
+      }
+
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        padding: 22px 16px 16px;
+      }
+
+      .hero-title h1 {
+        font-size: 28px;
+      }
+
+      .moods {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .review-item {
+      position: relative;
+      background: linear-gradient(145deg, rgba(10, 10, 20, 0.6), rgba(15, 15, 30, 0.7));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .review-item:hover {
+      border-color: rgba(100, 149, 237, 0.3);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .review-item.pinned {
+      border: 2px solid rgba(255, 215, 0, 0.5);
+      background: linear-gradient(145deg, rgba(40, 30, 0, 0.4), rgba(30, 20, 0, 0.5));
+    }
+
+    .review-item.pinned::before {
+      content: "📌 مثبت";
+      position: absolute;
+      top: -10px;
+      right: 16px;
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      color: #000;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .review-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6495ed, #4169e1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(100, 149, 237, 0.4);
+    }
+
+    .review-author-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .review-author-name {
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .review-date {
+      font-size: 11px;
+      opacity: 0.6;
+    }
+
+    .review-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .review-action-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .review-action-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    .review-action-btn.danger {
+      background: rgba(220, 38, 38, 0.3);
+      border-color: rgba(220, 38, 38, 0.5);
+    }
+
+    .review-action-btn.danger:hover {
+      background: rgba(220, 38, 38, 0.5);
+    }
+
+    .review-action-btn.primary {
+      background: rgba(100, 149, 237, 0.3);
+      border-color: rgba(100, 149, 237, 0.5);
+    }
+
+    .review-action-btn.primary:hover {
+      background: rgba(100, 149, 237, 0.5);
+    }
+
+    .review-replies {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .review-reply-item {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .review-reply-form {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .review-reply-form.active {
+      display: block;
+    }
+
+    .review-stats {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    .review-stat {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .rating-input {
+      width:100%;
+      padding:8px;
+      border-radius:8px;
+      background:#00000088;
+      color:#fff;
+      border:1px solid #ffffff22;
+      font-family:inherit;
+      font-size:13px;
+    }
+    
+    .rating-input:focus {
+      outline:none;
+      border-color:#6495ed;
+      box-shadow:0 0 0 2px rgba(100,149,237,0.2);
+    }
+    
+    .spoiler-tag {
+      display:inline-block;
+      background:#ff6b6b;
+      color:#fff;
+      padding:2px 6px;
+      border-radius:4px;
+      font-size:10px;
+      margin:2px;
+      cursor:pointer;
+    }
+    
+    .review-spoiler {
+      background:#ff6b6b22;
+      color:#ff6b6b;
+      padding:2px 4px;
+      border-radius:3px;
+      cursor:pointer;
+      position:relative;
+    }
+    
+    .review-spoiler:hover::after {
+      content:'انقر للكشف';
+      position:absolute;
+      bottom:100%;
+      left:50%;
+      transform:translateX(-50%);
+      background:#000;
+      color:#fff;
+      padding:4px 8px;
+      border-radius:4px;
+      font-size:10px;
+      white-space:nowrap;
+      margin-bottom:4px;
+    }
+    
+    .review-spoiler.revealed {
+      background:transparent;
+      color:inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Custom Banner Section -->
+    <section class="custom-banner-section">
+      <input type="file" id="bannerImageInput" accept="image/*" style="display: none;">
+
+      <div class="custom-banner-display" id="bannerDisplay">
+        <img id="bannerImage" class="custom-banner-image" alt="Banner Image">
+        <div class="custom-banner-overlay"></div>
+        
+        <div class="custom-banner-content">
+          <div class="custom-banner-logo">
+            <h1>MIRAI NO MIRAI</h1>
+          </div>
+          
+          <p class="custom-banner-tagline">
+            رحلة عائلية ساحرة عبر الزمن تجمع بين الخيال والواقع، حيث يكتشف طفل صغير معنى العائلة والنمو من خلال مغامرات لا تُنسى
+          </p>
+
+          <div class="custom-banner-meta">
+            <span class="custom-banner-chip highlight">⭐ رُشح للأوسكار 2019</span>
+            <span class="custom-banner-chip">2018</span>
+            <span class="custom-banner-chip">98 دقيقة</span>
+            <span class="custom-banner-chip">🎬 ماموروا هوسودا</span>
+          </div>
+
+          <div class="custom-banner-actions">
+            <button class="custom-banner-btn-action play" id="watchNowBtn1">
+              ▶ شاهد الآن
+            </button> 
+            <button class="custom-banner-btn-action info">
+              ℹ️ المزيد
+            </button>
+          </div>
+        </div>
+
+        <div class="custom-banner-controls">
+          <button class="custom-banner-btn" id="changeBannerBtn">🔄 تغيير</button>
+          <button class="custom-banner-btn remove" id="removeBannerBtn">🗑️ حذف</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-content">
+    <header>
+      <div class="logo-title">
+        <div class="logo-circle">未</div>
+        <div>
+          <div class="logo-text-main">MIRAI NO MIRAI UNIVERSE</div>
+          <div class="logo-text-sub">محبي الأنمي والرحلات عبر الزمن</div>
+        </div>
+      </div>
+      <div class="header-tag">fan-made • single page</div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-chip-row">
+          <div class="chip blue">anime • fantasy • family</div>
+          <div class="chip">أنمي ياباني 2018</div>
+        </div>
+
+        <div class="hero-title">
+          <h1>
+            <span class="en">MIRAI NO MIRAI</span>
+            <span class="ar">ميراي من المستقبل – رحلة عائلية عبر الزمن</span>
+          </h1>
+        </div>
+
+        <div class="hero-meta">
+          <div class="hero-meta-item">النوع: أنمي، خيالي، عائلي</div>
+          <div class="hero-meta-item">المخرج: ماموروا هوسودا</div>
+          <div class="hero-meta-item">الاستوديو: Studio Chizu</div>
+        </div>
+
+        <p class="hero-logline">
+          كون-تشان، طفل يبلغ من العمر أربع سنوات، يشعر بالغيرة من أخته الصغيرة ميراي التي سرقت انتباه والديه. في رحلة سحرية عبر الزمن، يلتقي بنسخة مستقبلية من أخته وأفراد عائلته من الماضي، ليكتشف معنى العائلة والنمو.
+        </p>
+
+        <div class="hero-quote">
+          <strong>جوهر الفيلم:</strong> تحفة أنمي شاعرية تجمع بين الخيال والواقع، تستكشف العلاقات العائلية من منظور طفل صغير، مع رسوم جميلة وقصة دافئة تلامس القلب.
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary">
+            ▶ شاهد الفيلم الآن
+          </button>
+          <button class="btn btn-ghost">
+            🌸 استكشف عالم ميراي
+          </button>
+        </div>
+      </div>
+
+      <aside class="poster-card">
+        <div class="poster-inner">
+          <div class="poster-image-wrap">
+            <img
+              class="poster-image"
+              src="poster-mirai-no-mirai.jpg"
+              alt="Mirai no Mirai Poster"
+            />
+            <div class="poster-label">official anime poster</div>
+          </div>
+        </div>
+        <div class="poster-meta">
+          <span><span class="dot"></span> رُشح لجائزة الأوسكار 2019</span>
+          <span>الموسيقى: ماساتاكا ناكانو</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid">
+      <article class="section-card">
+        <div class="section-header">
+          <div class="section-title">about the film</div>
+          <div class="section-subtitle">نبذة عن الفيلم</div>
+        </div>
+        <div class="section-body">
+          <p>
+            ميراي من المستقبل هو فيلم أنمي ياباني من إخراج المبدع ماموروا هوسودا. يحكي قصة كون، طفل في الرابعة من عمره، يواجه صعوبة في التعامل مع قدوم أخته الصغيرة ميراي التي أصبحت محور اهتمام العائلة.
+          </p>
+          <p>
+            في لحظات غضبه وحزنه، يدخل كون حديقة سحرية تأخذه في رحلات عبر الزمن، حيث يلتقي بأفراد عائلته في أزمنة مختلفة - والده كطفل، والدته كطالبة، جده الكبير، وحتى نسخة مراهقة من أخته ميراي من المستقبل.
+          </p>
+
+          <ul class="section-list">
+            <li>
+              <strong>الأسلوب:</strong> رسوم أنمي يابانية رائعة بتفاصيل دقيقة، تمزج بين الواقع والخيال بسلاسة، مع تصميم شخصيات معبر وجميل.
+            </li>
+            <li>
+              <strong>الإيقاع:</strong> هادئ وشاعري، يركز على المشاعر والعلاقات الإنسانية أكثر من الأحداث السريعة، مما يمنح المشاهد فرصة للتأمل.
+            </li>
+            <li>
+              <strong>المكافأة:</strong> فيلم عائلي عميق يناسب جميع الأعمار، مع رسائل عن النضج، تقبل التغيير، وأهمية الروابط العائلية عبر الأجيال.
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="section-card">
+        <div class="section-header">
+          <div class="section-title">main characters</div>
+          <div class="section-subtitle">الشخصيات الرئيسية</div>
+        </div>
+        <div class="section-body">
+          <ul class="section-list">
+            <li>
+              <strong>كون-تشان:</strong> الطفل البالغ من العمر أربع سنوات، البطل الرئيسي الذي يخوض رحلة اكتشاف عائلته وذاته من خلال مغامرات عبر الزمن.
+            </li>
+            <li>
+              <strong>ميراي:</strong> الأخت الصغيرة حديثة الولادة، وأيضاً النسخة المراهقة من المستقبل التي تساعد كون على فهم مشاعره ونضجه.
+            </li>
+            <li>
+              <strong>الأم والأب:</strong> والدا كون، يحاولان التوازن بين العمل ورعاية طفلين، ويظهران أيضاً في نسخ أصغر سناً من الماضي.
+            </li>
+            <li>
+              <strong>يوكو (الكلب):</strong> كلب العائلة الذي يتحول إلى أمير وسيم في إحدى الرحلات الخيالية، ويعلم كون درساً مهماً.
+            </li>
+          </ul>
+
+          <div class="tag-row">
+            <span class="tag">ماموروا هوسودا المبدع</span>
+            <span class="tag">السفر عبر الزمن</span>
+            <span class="tag">العائلة اليابانية</span>
+            <span class="tag">رسوم أنمي خلابة</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-card" id="reviews-section" style="margin-top:26px;">
+      <div class="section-header">
+        <div class="section-title">reviews & ratings</div>
+        <div class="section-subtitle">التعليقات والتقييمات</div>
+      </div>
+
+      <div class="section-body">
+        <div style="background:#ffffff08;padding:12px;border-radius:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div style="font-size:12px;">
+            <span style="opacity:0.8;">💾 التعليقات محفوظة محلياً |</span>
+            <span style="color:#22c55e;font-weight:600;" id="reviewCount">0 تعليق</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" id="adminLoginBtn" class="btn" style="background:#6495ed;font-size:11px;padding:6px 12px;">🔐 دخول المسؤول</button>
+            <button type="button" id="setMovieLinkBtn" class="btn" style="background:#8b5cf6;font-size:11px;padding:6px 12px;display:none;">🎬 تعيين رابط الفيلم</button>
+            <button type="button" id="clearAllReviewsBtn" class="btn" style="background:#dc2626;font-size:11px;padding:6px 12px;display:none;">🗑️ حذف جميع التعليقات</button>
+            <button type="button" id="adminLogoutBtn" class="btn" style="background:#64748b;font-size:11px;padding:6px 12px;display:none;">🚪 خروج</button>
+          </div>
+        </div>
+
+        <!-- Movie Link Modal -->
+        <div id="movieLinkModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:9999;align-items:center;justify-content:center;">
+          <div style="background:linear-gradient(145deg, rgba(6, 6, 16, 0.98), rgba(10, 0, 24, 0.98));padding:32px;border-radius:20px;max-width:500px;width:90%;border:1px solid rgba(255,255,255,0.1);box-shadow:0 20px 60px rgba(0,0,0,0.9);">
+            <h3 style="font-size:20px;font-weight:700;margin-bottom:8px;text-align:center;">🎬 تعيين رابط الفيلم</h3>
+            <p style="font-size:12px;opacity:0.8;text-align:center;margin-bottom:20px;">ضع رابط مشاهدة الفيلم (YouTube, Netflix, أو أي رابط آخر)</p>
+            
+            <input type="url" id="movieLinkInput" placeholder="https://www.example.com/movie" style="width:100%;padding:12px;border-radius:10px;background:#00000088;color:#fff;border:1px solid #ffffff22;font-family:inherit;font-size:14px;margin-bottom:16px;direction:ltr;text-align:left;">
+            
+            <div style="display:flex;gap:10px;">
+              <button type="button" id="movieLinkSaveBtn" class="btn btn-primary" style="flex:1;padding:12px;font-size:13px;">✅ حفظ</button>
+              <button type="button" id="movieLinkRemoveBtn" class="btn" style="flex:1;padding:12px;font-size:13px;background:#dc2626;">🗑️ إزالة الرابط</button>
+              <button type="button" id="movieLinkCloseBtn" class="btn btn-ghost" style="flex:1;padding:12px;font-size:13px;">❌ إلغاء</button>
+            </div>
+            
+            <div style="margin-top:16px;padding:12px;background:#ffffff08;border-radius:8px;border:1px solid #ffffff11;">
+              <p style="font-size:11px;opacity:0.7;line-height:1.6;">
+                💡 الرابط سيعمل على جميع أزرار "شاهد الآن" في الصفحة
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Login Modal -->
+        <div id="adminModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:9999;align-items:center;justify-content:center;">
+          <div style="background:linear-gradient(145deg, rgba(6, 6, 16, 0.98), rgba(10, 0, 24, 0.98));padding:32px;border-radius:20px;max-width:400px;width:90%;border:1px solid rgba(255,255,255,0.1);box-shadow:0 20px 60px rgba(0,0,0,0.9);">
+            <h3 style="font-size:20px;font-weight:700;margin-bottom:8px;text-align:center;">🔐 دخول المسؤول</h3>
+            <p style="font-size:12px;opacity:0.8;text-align:center;margin-bottom:20px;">أدخل كلمة السر للوصول إلى لوحة الإدارة</p>
+            
+            <input type="password" id="adminPasswordInput" placeholder="كلمة السر" style="width:100%;padding:12px;border-radius:10px;background:#00000088;color:#fff;border:1px solid #ffffff22;font-family:inherit;font-size:14px;margin-bottom:16px;">
+            
+            <div style="display:flex;gap:10px;">
+              <button type="button" id="adminLoginSubmitBtn" class="btn btn-primary" style="flex:1;padding:12px;font-size:13px;">✅ دخول</button>
+              <button type="button" id="adminModalCloseBtn" class="btn btn-ghost" style="flex:1;padding:12px;font-size:13px;">❌ إلغاء</button>
+            </div>
+            
+            <div style="margin-top:16px;padding:12px;background:#ffffff08;border-radius:8px;border:1px solid #ffffff11;">
+              <p style="font-size:11px;opacity:0.7;text-align:center;line-height:1.6;">
+                💡 <strong>كلمة السر الافتراضية:</strong> admin123<br>
+                (يمكنك تغييرها من الكود)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-form" style="margin-bottom:20px;">
+          <div id="reviewFormLocked" style="background:#ffffff08;padding:32px;border-radius:16px;text-align:center;border:2px dashed rgba(100,149,237,0.3);">
+            <div style="font-size:48px;margin-bottom:16px;">🔒</div>
+            <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">قسم التعليقات محمي</h3>
+            <p style="font-size:13px;opacity:0.8;margin-bottom:20px;">يجب تسجيل الدخول كمسؤول لمشاهدة وإضافة التعليقات</p>
+            <button type="button" class="btn btn-primary" onclick="document.getElementById('adminLoginBtn').click()" style="padding:10px 24px;">
+              🔐 تسجيل الدخول
+            </button>
+          </div>
+
+          <div id="reviewFormUnlocked" style="display:none;">
+          <div style="background:#ffffff11;padding:16px;border-radius:12px;margin-bottom:16px;">
+            <label style="font-weight:600;margin-bottom:8px;display:block;">اسم المستخدم:</label>
+            <input type="text" id="reviewAuthorName" placeholder="اسمك أو اسم مستعار" style="width:100%;padding:10px;border-radius:8px;background:#00000088;color:#fff;border:1px solid #ffffff22;font-family:inherit;margin-bottom:12px;">
+            
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+              <input type="checkbox" id="markAsAdmin" style="width:16px;height:16px;">
+              <span>تعليق بصفة المسؤول (يظهر شارة ADMIN)</span>
+            </label>
+          </div>
+
+          <label style="font-weight:600;margin-bottom:8px;display:block;">اكتب تعليقك:</label>
+          <textarea id="reviewText" style="width:100%;height:90px;border-radius:12px;padding:10px;background:#00000088;color:#fff;border:1px solid #ffffff22;font-family:inherit;"></textarea>
+
+          <label style="display:block;margin-top:14px;font-weight:600;margin-bottom:8px;">إضافة صور (حتى 10 صور):</label>
+          <input type="file" id="imageUpload" accept="image/*" multiple style="width:100%;padding:8px;border-radius:10px;background:#00000088;color:#fff;border:1px solid #ffffff22;font-family:inherit;">
+          <div id="imagePreview" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:10px;"></div>
+
+          <label style="display:block;margin-top:14px;font-weight:600;margin-bottom:8px;">هل يحتوي التعليق على حرق؟</label>
+          <select id="spoilerType" style="width:100%;padding:8px;border-radius:10px;background:#00000088;color:#fff;border:1px solid #ffffff22;font-family:inherit;">
+            <option value="no">لا يحتوي على حرق</option>
+            <option value="yes">يحتوي على حرق كامل</option>
+            <option value="partial">يحتوي على حرق – سأحدد موقعه</option>
+          </select>
+
+          <div id="spoilerSelector" style="display:none;margin-top:10px;padding:12px;border-radius:12px;background:#ffffff11;border:1px solid #ffffff22;">
+            <p style="font-size:12px;margin-bottom:8px;opacity:0.9;font-weight:600;">طريقة سهلة لتحديد الحرق (تعمل على الهاتف والكمبيوتر):</p>
+            
+            <div style="background:#00000055;padding:10px;border-radius:8px;margin-bottom:10px;">
+              <label style="font-size:11px;display:block;margin-bottom:6px;opacity:0.9;">اكتب الجملة أو الكلمات المحروقة:</label>
+              <input type="text" id="spoilerTextInput" placeholder='مثال: "البطل يموت في النهاية"' style="width:100%;padding:8px;border-radius:6px;background:#00000088;color:#fff;border:1px solid #ffffff33;font-family:inherit;font-size:12px;">
+              <button type="button" id="addSpoilerByTextBtn" class="btn btn-primary" style="margin-top:8px;font-size:11px;padding:6px 12px;width:100%;">➕ إضافة هذا النص كحرق</button>
+            </div>
+
+            <div style="text-align:center;opacity:0.6;font-size:11px;margin:8px 0;">أو</div>
+
+            <p style="font-size:11px;margin-bottom:6px;opacity:0.8;">حدد النص في التعليق أعلاه ثم اضغط:</p>
+            <button type="button" id="addSpoilerBtn" class="btn" style="background:#ff6b6b;font-size:11px;padding:6px 12px;width:100%;">⚠️ تحديد النص المحدد كحرق</button>
+            
+            <div id="spoilersList" style="margin-top:12px;"></div>
+          </div>
+
+          <hr style="margin:18px 0;border-color:#ffffff22;">
+
+          <div style="margin-bottom:14px;">
+            <label style="font-weight:600;margin-bottom:12px;display:block;font-size:14px;">نوع عرض التقييم:</label>
+            <select id="ratingDisplayType" style="width:100%;padding:10px;border-radius:10px;background:#00000088;color:#fff;border:1px solid #ffffff22;font-family:inherit;margin-bottom:16px;">
+              <option value="bars">أشرطة عادية (الافتراضي)</option>
+              <option value="hexagon">شكل سداسي (Hexagon)</option>
+              <option value="circular">شكل دائري (Circular)</option>
+            </select>
+
+            <label style="font-weight:600;margin-bottom:12px;display:block;font-size:14px;">التقييمات التفصيلية (من 10 لكل عنصر):</label>
+            
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+              <div>
+                <label style="font-size:12px;display:block;margin-bottom:4px;">📖 القصة</label>
+                <input type="number" id="rateStory" min="0" max="10" step="0.5" placeholder="من 10" class="rating-input">
+              </div>
+              
+              <div>
+                <label style="font-size:12px;display:block;margin-bottom:4px;">🎭 الشخصيات</label>
+                <input type="number" id="rateCharacters" min="0" max="10" step="0.5" placeholder="من 10" class="rating-input">
+              </div>
+              
+              <div>
+                <label style="font-size:12px;display:block;margin-bottom:4px;">💬 الحوارات</label>
+                <input type="number" id="rateDialogues" min="0" max="10" step="0.5" placeholder="من 10" class="rating-input">
+              </div>
+              
+              <div>
+                <label style="font-size:12px;display:block;margin-bottom:4px;">🎬 الإخراج</label>
+                <input type="number" id="rateDirection" min="0" max="10" step="0.5" placeholder="من 10" class="rating-input">
+              </div>
+              
+              <div>
+                <label style="font-size:12px;display:block;margin-bottom:4px;">🎨 الرسوم والتحريك</label>
+                <input type="number" id="rateProduction" min="0" max="10" step="0.5" placeholder="من 10" class="rating-input">
+              </div>
+              
+              <div>
+                <label style="font-size:12px;display:block;margin-bottom:4px;">🎵 الموسيقى</label>
+                <input type="number" id="rateMusic" min="0" max="10" step="0.5" placeholder="من 10" class="rating-input">
+              </div>
+              
+              <div>
+                <label style="font-size:12px;display:block;margin-bottom:4px;">🌅 الجو العام</label>
+                <input type="number" id="rateMood" min="0" max="10" step="0.5" placeholder="من 10" class="rating-input">
+              </div>
+              
+              <div>
+                <label style="font-size:12px;display:block;margin-bottom:4px;">🎞️ التصوير البصري</label>
+                <input type="number" id="rateCinematography" min="0" max="10" step="0.5" placeholder="من 10" class="rating-input">
+              </div>
+              
+              <div>
+                <label style="font-size:12px;display:block;margin-bottom:4px;">⚡ الإيقاع</label>
+                <input type="number" id="ratePacing" min="0" max="10" step="0.5" placeholder="من 10" class="rating-input">
+              </div>
+              
+              <div>
+                <label style="font-size:12px;display:block;margin-bottom:4px;">😊 المتعة الشخصية</label>
+                <input type="number" id="rateEnjoyment" min="0" max="10" step="0.5" placeholder="من 10" class="rating-input">
+              </div>
+            </div>
+
+            <hr style="margin:16px 0;border-color:#ffffff22;">
+
+            <label style="font-weight:600;margin-bottom:12px;display:block;font-size:14px;">التقييمات الأخلاقية:</label>
+            
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+              <div>
+                <label style="font-size:12px;display:block;margin-bottom:4px;">💋 Jenta (التقبيل)</label>
+                <select id="rateJenta" class="rating-input" style="padding:10px;">
+                  <option value="">-- اختر --</option>
+                  <option value="unbearable">😡 لا يُحتمل</option>
+                  <option value="bad">😠 سيء (شديد)</option>
+                  <option value="medium">😐 متوسط</option>
+                  <option value="exists">😕 يوجد به</option>
+                  <option value="okay">😊 لا بأس</option>
+                  <option value="clean">✨ رائع ونظيف</option>
+                </select>
+              </div>
+              
+              <div>
+                <label style="font-size:12px;display:block;margin-bottom:4px;">🚫 Allka (اللقطات المخلة)</label>
+                <select id="rateAllka" class="rating-input" style="padding:10px;">
+                  <option value="">-- اختر --</option>
+                  <option value="unbearable">😡 لا يُحتمل</option>
+                  <option value="bad">😠 سيء (شديد)</option>
+                  <option value="medium">😐 متوسط</option>
+                  <option value="exists">😕 يوجد به</option>
+                  <option value="okay">😊 لا بأس</option>
+                  <option value="clean">✨ رائع ونظيف</option>
+                </select>
+              </div>
+
+              <div>
+                <label style="font-size:12px;display:block;margin-bottom:4px;">🔞 F.K.I (الانحراف)</label>
+                <select id="rateFKI" class="rating-input" style="padding:10px;">
+                  <option value="">-- اختر --</option>
+                  <option value="unbearable">😡 لا يُحتمل</option>
+                  <option value="bad">😠 سيء (شديد)</option>
+                  <option value="medium">😐 متوسط</option>
+                  <option value="exists">😕 يوجد به</option>
+                  <option value="okay">😊 لا بأس</option>
+                  <option value="clean">✨ رائع ونظيف</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;padding:14px;border-radius:12px;background:#ffffff11;border:1px solid #ffffff22;">
+            <label style="font-weight:600;display:block;margin-bottom:8px;">📊 التقييم الكلي النهائي (من 100):</label>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <input type="number" id="rateTotal" min="0" max="100" step="0.5" placeholder="سيتم الحساب تلقائياً" style="flex:1;min-width:150px;padding:10px;border-radius:10px;background:#00000088;color:#fff;border:1px solid #ffffff44;font-size:16px;font-weight:600;">
+              <button type="button" id="calculateBtn" class="btn btn-ghost" style="font-size:11px;padding:8px 14px;">🧮 احسب تلقائياً</button>
+            </div>
+            <p id="totalDisplay" style="margin-top:8px;font-size:13px;opacity:0.8;"></p>
+          </div>
+
+          <button type="button" id="addReviewBtn" class="btn btn-primary" style="margin-top:18px;width:100%;padding:12px;font-size:14px;">✅ إضافة التعليق والتقييم</button>
+          </div>
+        </div>
+
+        <div id="reviewsList"></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="section-card">
+        <div class="section-header">
+          <div class="section-title">moods & iconic scenes</div>
+          <div class="section-subtitle">الأجواء والمشاهد المميزة</div>
+        </div>
+        <div class="section-body">
+          <div class="moods">
+            <div class="mood-item">
+              <span class="mood-label">magical garden</span>
+              الحديقة السحرية حيث تبدأ رحلات كون عبر الزمن، مكان خيالي يربط بين الماضي والحاضر والمستقبل بطريقة شاعرية.
+            </div>
+            <div class="mood-item">
+              <span class="mood-label">time travel</span>
+              لقاءات كون مع أفراد عائلته في أزمنة مختلفة، كل رحلة تعلمه درساً جديداً عن الحياة والنضج والتقدير.
+            </div>
+            <div class="mood-item">
+              <span class="mood-label">family bonds</span>
+              لحظات دافئة تجمع العائلة، من الحياة اليومية البسيطة إلى الذكريات العميقة التي تربط الأجيال ببعضها.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="section-card">
+        <div class="section-header">
+          <div class="section-title">why watch it today</div>
+          <div class="section-subtitle">ليش ممكن يعجبك الآن؟</div>
+        </div>
+        <div class="section-body">
+          <p>
+            إذا كنت تبحث عن فيلم أنمي عميق وشاعري يحتفي بالعلاقات العائلية والنمو الشخصي، ميراي من المستقبل هو الخيار المثالي. الفيلم يقدم تجربة بصرية وعاطفية فريدة.
+          </p>
+          
